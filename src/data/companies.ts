@@ -1,0 +1,183 @@
+import type { Company } from "./types";
+
+/**
+ * 娱乐公司
+ * --------
+ * 重要：以下地址均为公司办公/营业地址。
+ * 绝大多数娱乐公司总部为办公场所，不对外开放参观、不设粉丝接待区。
+ * 请勿将其视为旅游景点，也不要前往公司大楼门口蹲守艺人。
+ */
+export const companies: Company[] = [
+  {
+    id: "sm",
+    name: "SM Entertainment",
+    nameKo: "에스엠엔터테인먼트",
+    intro:
+      "韩国代表性综合娱乐公司之一，业务覆盖音乐制作、艺人经纪、演出与影视。以系统化的制作体系与多代偶像团体闻名。",
+    address: "首尔城东区往十里路 83（圣水洞一带办公区）",
+    officialUrl: "https://www.smentertainment.com/",
+    mapQuery: "SM엔터테인먼트",
+    activityNote: "巡演、专辑与周边信息以公司官网及艺人官方社群公告为准。",
+    artists: "旗下艺人与组合信息见官网 Artist 页面",
+  },
+  {
+    id: "jyp",
+    name: "JYP Entertainment",
+    nameKo: "제이와이피엔터테인먼트",
+    intro:
+      "韩国主要娱乐公司之一，以偶像团体培养体系与海外分公司布局著称，业务包含唱片、经纪与演出。",
+    address: "首尔江东区江东大路 205（千户洞一带办公区）",
+    officialUrl: "https://www.jype.com/",
+    mapQuery: "JYP엔터테인먼트",
+    activityNote: "官方公告与艺人动态发布在公司官网与官方粉丝平台。",
+    artists: "旗下艺人与组合信息见官网",
+  },
+  {
+    id: "yg",
+    name: "YG Entertainment",
+    nameKo: "와이지엔터테인먼트",
+    intro:
+      "以嘻哈与制作人体系见长的综合娱乐公司，业务涵盖音乐、经纪、演出与时尚。",
+    address: "首尔麻浦区喜雨亭路 1 街 3（合井洞一带办公区）",
+    officialUrl: "https://www.ygfamily.com/",
+    mapQuery: "YG엔터테인먼트",
+    activityNote: "专辑与巡演信息以官网及艺人官方社群公告为准。",
+    artists: "旗下艺人与组合信息见 YG Family 官网",
+  },
+  {
+    id: "hybe",
+    name: "HYBE",
+    nameKo: "하이브",
+    intro:
+      "以多厂牌结构运营的娱乐集团，旗下包括 BIGHIT MUSIC、BELIFT LAB、SOURCE MUSIC、PLEDIS Entertainment、ADOR 等label，业务覆盖音乐、粉丝平台（Weverse）与演出。",
+    address: "首尔龙山区汉江大路 42（龙山一带办公区）",
+    officialUrl: "https://hybecorp.com/",
+    mapQuery: "하이브",
+    activityNote: "官方活动、专辑与巡演信息通过各厂牌官网与 Weverse 发布。",
+    artists: "各厂牌旗下艺人与组合信息见 HYBE 官网 Labels 页面",
+  },
+  {
+    id: "starship",
+    name: "STARSHIP Entertainment",
+    nameKo: "스타쉽엔터테인먼트",
+    intro: "韩国中型娱乐公司，运营多支偶像团体与歌手，业务包含经纪、唱片与演出。",
+    address: "首尔江南区论岘路一带办公区",
+    officialUrl: "https://www.starship-ent.com/",
+    mapQuery: "스타쉽엔터테인먼트",
+    activityNote: "官方公告与活动信息以公司官网与艺人官方社群为准。",
+  },
+  {
+    id: "cube",
+    name: "CUBE Entertainment",
+    nameKo: "큐브엔터테인먼트",
+    intro: "运营多支偶像团体与独立歌手的娱乐公司，业务覆盖经纪、唱片制作与演出。",
+    address: "首尔江南区三成洞一带办公区",
+    officialUrl: "https://www.cubeent.co.kr/",
+    mapQuery: "큐브엔터테인먼트",
+    activityNote: "官方公告以公司官网与艺人官方社群为准。",
+  },
+  {
+    id: "fnc",
+    name: "FNC Entertainment",
+    nameKo: "에프엔씨엔터테인먼트",
+    intro: "以乐队与偶像团体并行的娱乐公司，业务涵盖音乐、经纪与影视制作。",
+    address: "首尔江南区清潭洞一带办公区",
+    officialUrl: "https://www.fncent.com/",
+    mapQuery: "FNC엔터테인먼트",
+    activityNote: "官方公告与演出信息以公司官网为准。",
+  },
+  {
+    id: "pledis",
+    name: "PLEDIS Entertainment",
+    nameKo: "플레디스엔터테인먼트",
+    intro: "HYBE 旗下厂牌之一，运营偶像团体与歌手，以舞台表现力见长。",
+    address: "首尔江南区论岘路一带办公区",
+    officialUrl: "https://www.pledis.co.kr/",
+    mapQuery: "플레디스엔터테인먼트",
+    activityNote: "官方公告与活动信息通过厂牌官网与 Weverse 发布。",
+  },
+  {
+    id: "ador",
+    name: "ADOR",
+    nameKo: "어도어",
+    intro: "HYBE 旗下厂牌，以视觉与音乐风格统一的企划见长。",
+    address: "首尔龙山区一带办公区",
+    officialUrl: "https://ador.world/",
+    mapQuery: "어도어",
+    activityNote: "官方公告以厂牌官网与官方粉丝平台为准。",
+  },
+  {
+    id: "kq",
+    name: "KQ Entertainment",
+    nameKo: "KQ엔터테인먼트",
+    intro: "韩国娱乐公司，运营偶像团体与相关音乐业务。",
+    address: "首尔麻浦区一带办公区",
+    officialUrl: "https://www.kqent.com/",
+    mapQuery: "KQ엔터테인먼트",
+    activityNote: "官方公告以公司官网与艺人官方社群为准。",
+  },
+  {
+    id: "rbw",
+    name: "RBW",
+    nameKo: "알비더블유",
+    intro: "韩国娱乐公司，业务包含经纪、音乐制作与演出，运营多支团体与歌手。",
+    address: "首尔江南区一带办公区",
+    officialUrl: "https://www.rbbridge.com/",
+    mapQuery: "RBW",
+    activityNote: "官方公告以公司官网为准。",
+  },
+  {
+    id: "wakeone",
+    name: "WAKEONE",
+    nameKo: "웨이크원",
+    intro: "韩国娱乐公司，运营偶像团体与选秀出道组合，业务覆盖经纪与音乐制作。",
+    address: "首尔江南区一带办公区",
+    officialUrl: "https://wake-one.com/",
+    mapQuery: "웨이크원",
+    activityNote: "官方公告以公司官网与艺人官方社群为准。",
+  },
+  {
+    id: "belift",
+    name: "BELIFT LAB",
+    nameKo: "빌리프랩",
+    intro: "HYBE 旗下厂牌，主要负责选秀企划与偶像团体运营。",
+    address: "首尔龙山区一带办公区",
+    officialUrl: "https://beliftlab.com/",
+    mapQuery: "빌리프랩",
+    activityNote: "官方公告与活动信息通过厂牌官网与 Weverse 发布。",
+  },
+  {
+    id: "source-music",
+    name: "SOURCE MUSIC",
+    nameKo: "쏘스뮤직",
+    intro: "HYBE 旗下厂牌，运营女团相关音乐业务。",
+    address: "首尔龙山区一带办公区",
+    officialUrl: "https://www.sourcemusic.com/",
+    mapQuery: "쏘스뮤직",
+    activityNote: "官方公告以厂牌官网与 Weverse 为准。",
+  },
+  {
+    id: "kakao-ent",
+    name: "Kakao Entertainment",
+    nameKo: "카카오엔터테인먼트",
+    intro:
+      "Kakao 旗下的娱乐与内容公司，业务覆盖音乐发行与经纪、影视制作、网漫与网文，同时运营 Melon 音乐平台。",
+    address: "首尔济州特别自治道济州市与首尔办公区（以官网公布为准）",
+    officialUrl: "https://kakaoent.com/",
+    mapQuery: "카카오엔터테인먼트",
+    activityNote: "音乐与演出信息可通过 Melon 与公司官网查询。",
+  },
+  {
+    id: "ist",
+    name: "IST Entertainment",
+    nameKo: "아이에스티엔터테인먼트",
+    intro: "韩国娱乐公司，运营偶像团体，业务包含经纪与音乐制作。",
+    address: "首尔江南区一带办公区",
+    officialUrl: "https://www.istent.co.kr/",
+    mapQuery: "IST엔터테인먼트",
+    activityNote: "官方公告以公司官网与艺人官方社群为准。",
+  },
+];
+
+export const companyNotice =
+  "以上地址为公司办公/营业地址。除少数设有对外营业设施（如展示厅、咖啡厅）的公司外，总部大楼不对外开放参观，也没有粉丝接待区。请勿把公司地址当作旅游景点，也不要在大楼附近长时间停留或等待艺人。";
