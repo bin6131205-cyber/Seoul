@@ -28,7 +28,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Next.js 16 要求 Node >= 20.9.0，这里用 22 LTS
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
