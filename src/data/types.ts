@@ -36,6 +36,11 @@ export interface Place {
   description: string[];
   image: string;
   imageCredit?: string;
+  /**
+   * 配图说明。当官方图库中缺少该主题的实拍、只能使用同城的其他官方实拍时，
+   * 在此处如实说明配图实际内容，避免让读者误以为图片就是该地点本身。
+   */
+  imageNote?: string;
   /** 英文地址或可读地址 */
   address: string;
   /** 地图检索关键词（用于 Naver/Kakao 搜索链接） */

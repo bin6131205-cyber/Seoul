@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import PageHeader from "@/components/PageHeader";
 import Photo from "@/components/Photo";
 import PlaceGrid from "@/components/PlaceGrid";
 import { regions, getRegion } from "@/data/regions";

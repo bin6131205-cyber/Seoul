@@ -48,6 +48,10 @@ export default function Photo({
 
   return (
     <div className={`frame ${frameClassName}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element --
+          静态导出（output:"export"）下 next/image 的优化服务不可用，
+          且本项目所有图片已手工统一裁切为 1200×900，
+          直接用原生 img 配合 loading/decoding 控制更可控。 */}
       <img
         src={resolveImg(src)}
         alt={alt}

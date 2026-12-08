@@ -67,6 +67,7 @@ export const busanPlaces: Place[] = [
       "住宿订在西面交通最方便，去海云台、南浦洞、釜山站都可以直达或短程换乘。",
     ],
     image: "/images/busan/seomyeon.jpg",
+    imageCredit: "韩国旅游发展局 Visit Korea（海云堤海水疗区缆车与海岸实拍）",
     address: "釜山釜山镇区西面一带（Busanjin-gu）",
     mapQuery: "서면역",
     transport: "釜山地铁 1、2 号线西面站",

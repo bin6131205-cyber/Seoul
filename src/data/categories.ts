@@ -7,6 +7,7 @@ export const categories: Category[] = [
     description: "宫殿、地标、自然风景与展馆，第一次去韩国必看的去处。",
     icon: "landmark",
     image: "/images/home/category-attraction.jpg",
+    imageCredit: "韩国旅游发展局 Visit Korea（景福宫前换岗仪式实拍）",
   },
   {
     slug: "food",
@@ -14,6 +15,7 @@ export const categories: Category[] = [
     description: "烤肉、炸鸡、市场小吃与传统料理，按地区和类型整理。",
     icon: "food",
     image: "/images/home/category-food.jpg",
+    imageCredit: "韩国旅游发展局 Visit Korea（广藏市场实拍）",
   },
   {
     slug: "cafe",
@@ -21,6 +23,7 @@ export const categories: Category[] = [
     description: "圣水洞、延南洞、涯月的特色咖啡厅与甜品店。",
     icon: "cafe",
     image: "/images/home/category-cafe.jpg",
+    imageCredit: "韩国旅游发展局 Visit Korea（圣水洞街道实拍）",
   },
   {
     slug: "shopping",
@@ -28,6 +31,7 @@ export const categories: Category[] = [
     description: "明洞美妆、狎鸥亭时尚、东大门批发与免税店。",
     icon: "shopping",
     image: "/images/home/category-shopping.jpg",
+    imageCredit: "韩国旅游发展局 Visit Korea（新世界百货明洞本店实拍）",
   },
   {
     slug: "stay",
@@ -43,6 +47,7 @@ export const categories: Category[] = [
     description: "韩服体验、汗蒸幕、展览与手作课程。",
     icon: "experience",
     image: "/images/home/category-experience.jpg",
+    imageCredit: "韩国旅游发展局 Visit Korea（南山首尔塔与城墙夜景实拍）",
   },
 ];
 

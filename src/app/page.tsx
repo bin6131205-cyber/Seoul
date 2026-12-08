@@ -80,10 +80,10 @@ export default function HomePage() {
               <div style={{ aspectRatio: "16 / 10" }}>
                 <Photo
                   src="/images/home/hero.jpg"
-                  alt="首尔城市天际线与汉江"
-                  fallback="首尔 · 汉江"
+                  alt="首尔南山首尔塔夜景与南山城墙"
+                  fallback="首尔 · 南山"
                   priority
-                  credit="韩国旅游发展局"
+                  credit="韩国旅游发展局 Visit Korea（南山首尔塔实拍）"
                 />
               </div>
             </div>
@@ -91,9 +91,10 @@ export default function HomePage() {
               <div style={{ aspectRatio: "16 / 10", height: "100%" }}>
                 <Photo
                   src="/images/home/hero-2.jpg"
-                  alt="釜山海云台海岸"
+                  alt="釜山海云台海岸与海边公寓楼"
                   fallback="釜山 · 海云台"
                   priority
+                  credit="韩国旅游发展局 Visit Korea（海云台海水浴场实拍）"
                 />
               </div>
             </div>

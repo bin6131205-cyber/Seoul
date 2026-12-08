@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   budgetCategories,
   checklistGroups,
@@ -51,13 +51,20 @@ function Field({
 }
 
 export default function PlannerApp() {
+  // 静态导出下服务端渲染只能拿到空状态，直接在 useState 里读
+  // localStorage 会导致 hydration mismatch（服务端与首帧客户端不一致）。
+  // 因此首帧统一渲染空状态，挂载后再从 localStorage 恢复一次。
   const [state, setState] = useState<PlannerState>(emptyState);
   const [tab, setTab] = useState<Tab>("plan");
   const [hydrated, setHydrated] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  // 首次挂载读取 localStorage
+  // 挂载后恢复本地数据。这是「从外部系统（localStorage）同步数据」，
+  // 属于 effect 的正当用途；用 ref 保证只执行一次。
+  const restored = useRef(false);
   useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
     setState(loadState());
     setHydrated(true);
   }, []);
@@ -559,6 +566,30 @@ export default function PlannerApp() {
                     setItemDraft((d) => ({ ...d, date: e.target.value }))
                   }
                 />
+                {/* 有出发日期、且存在未定日期的条目时，提供一键对齐 */}
+                {state.trip.startDate && state.items.some((i) => !i.date) ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      fillFromDate(state.trip.startDate);
+                      notify("已把未定日期的日程设为出发当天");
+                    }}
+                    className="t-small"
+                    style={{
+                      background: "none",
+                      border: "none",
+                      padding: 0,
+                      font: "inherit",
+                      textAlign: "left",
+                      color: "var(--ink-3)",
+                      cursor: "pointer",
+                      textDecoration: "underline",
+                      textUnderlineOffset: "2px",
+                    }}
+                  >
+                    {state.items.filter((i) => !i.date).length} 个日程未定日期，设为出发当天
+                  </button>
+                ) : null}
               </Field>
               <Field label="时间（可选）">
                 <input

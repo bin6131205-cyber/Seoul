@@ -10,9 +10,14 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  // 路由变化时关闭移动端菜单。
+  // 用「渲染期检测路径变化」代替 useEffect + setState，
+  // 避免多一次渲染，也符合 React 对 effect 的定位（同步外部系统）。
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    if (open) setOpen(false);
+  }
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";

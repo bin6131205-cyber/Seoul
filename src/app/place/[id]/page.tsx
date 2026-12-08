@@ -141,6 +141,19 @@ export default async function PlaceDetailPage({
               credit={place.imageCredit}
               frameClassName="frame--hero"
             />
+            {/* 配图与主题不完全对应时，如实说明图片实际内容 */}
+            {place.imageNote ? (
+              <p
+                className="t-small"
+                style={{
+                  marginTop: "0.5rem",
+                  color: "var(--ink-3)",
+                  lineHeight: 1.6,
+                }}
+              >
+                {place.imageNote}
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
