@@ -1,13 +1,12 @@
 import Link from 'next/link';
 import ImageWithFallback from '@/components/ImageWithFallback';
-import { HERO_PHOTO, PHOTOS } from '@/data/photos';
 import { href, fullHref, todayISO, addDaysISO } from '@/lib/utils';
 
 const FEATURES = [
   { icon: '✈', title: '机票查询与比价', desc: '山东三机场飞首尔/釜山，一次输入，四平台搜索入口。', path: '/flights' },
   { icon: '⌂', title: '住宿查询与比价', desc: '首尔与釜山住宿，多平台入口与总价对比。', path: '/hotels' },
   { icon: '▤', title: '旅行计划管理', desc: '创建计划、安排每日行程、管理预算与清单。', path: '/plans' },
-  { icon: '◍', title: '首尔旅行指南', desc: '明洞、圣水、弘大、江南等 18 个街区与景点。', path: '/guide/seoul' },
+  { icon: '◍', title: '首尔旅行指南', desc: '明洞、圣水、弘大、江南等 26 个街区与景点。', path: '/guide/seoul' },
   { icon: '◈', title: '釜山旅行指南', desc: '海云台、南浦洞、甘川文化村等 12 个地点。', path: '/guide/busan' },
   { icon: '◇', title: '韩国购物指南', desc: 'Daiso、Olive Young 购物攻略与门店查询。', path: '/shopping' },
   { icon: '✧', title: '演唱会追星指南', desc: '场馆与娱乐公司信息，规划追星路线。', path: '/venues' },
@@ -43,12 +42,13 @@ export default function HomePage() {
           </div>
           <div className="hero-photo">
             <ImageWithFallback
-              src={HERO_PHOTO.url}
-              alt="首尔景福宫"
+              src="/images/cover/seoul.jpg"
+              alt="首尔天际线"
               ratio="3-4"
               glyph="◎"
-              label="首尔 · 景福宫"
+              label="首尔 · 韩国旅游发展局官方实拍"
             />
+            <p className="tiny muted mt-sm">图片：韩国旅游发展局 Visit Korea（乐天世界塔与首尔天际线实拍）</p>
           </div>
         </div>
       </section>
@@ -120,13 +120,13 @@ export default function HomePage() {
           </div>
           <div className="grid grid-2">
             <Link href={href('/guide/seoul')} className="card card-hover">
-              <ImageWithFallback src={PHOTOS.gyeongbokgung.url} alt="首尔景福宫" ratio="16-9" glyph="◎" label="首尔" />
+              <ImageWithFallback src="/images/seoul/gyeongbokgung.jpg" alt="首尔景福宫" ratio="16-9" glyph="◎" label="首尔" />
               <h3 className="mt">首尔 Seoul</h3>
               <p className="small muted mt-sm">宫殿、韩屋、美妆购物与咖啡馆街区；适合第一次到韩国、购物与追星行程。</p>
               <span className="text-link mt" style={{ display: 'inline-block' }}>查看首尔攻略 →</span>
             </Link>
             <Link href={href('/guide/busan')} className="card card-hover">
-              <ImageWithFallback src={PHOTOS.haeundae.url} alt="釜山海云台" ratio="16-9" glyph="◈" label="釜山" />
+              <ImageWithFallback src="/images/busan/haeundae.jpg" alt="釜山海云台" ratio="16-9" glyph="◈" label="釜山" />
               <h3 className="mt">釜山 Busan</h3>
               <p className="small muted mt-sm">海云台、广安里、甘川文化村与海鲜市场；适合看海、慢走与拍照。</p>
               <span className="text-link mt" style={{ display: 'inline-block' }}>查看釜山攻略 →</span>
