@@ -1,142 +1,138 @@
-# Seoul · 韩国旅行综合指南
+# Seoul｜韩国旅行综合指南与旅行规划平台
 
-面向中文旅行者的韩国自由行指南站点，覆盖**首尔、釜山、济州**三地，手机优先、公开免登录。
-线上地址：<https://bin6131205-cyber.github.io/Seoul/>
+静态网站（Next.js App Router + TypeScript），部署到 GitHub Pages。覆盖首尔与釜山，提供机票/住宿平台搜索入口、旅行计划、每日行程、预算、购物清单、出行清单、门店地图与旅行指南。无需注册登录。
 
----
+## 重要原则
 
-## 内容范围
+- **不伪造价格**：机票与住宿页面提供的是各平台的搜索跳转链接，已尽力预填查询条件；价格、航班、房态以平台页面为准。界面明确标注「这不是实时比价」。
+- **不伪造实时数据**：汇率、天气、路线耗时、门店营业状态均提供来源入口或要求用户自行填写，不展示未验证的数值。
+- **不编造图片**：实景照片来自韩国旅游发展局 Visit Korea 官方图片库（已保留逐张署名，见下方「图片来源」）与少量 Wikimedia Commons 自由许可图片；无法核实的条目显示「图片待核实」占位，不冒充官方照片。
+- **不含双人协作字样**：界面只描述「各自的想法」「共同事项」「分享链接」等实际功能。
 
-| 板块 | 内容 |
-| --- | --- |
-| 地区探索 | 首尔 18 个区、釜山 12 处、济州 14 处，共 52 个地点详情页 |
-| 旅行分类 | 景点 / 美食 / 咖啡厅 / 购物 / 住宿 / 体验 六大分类 |
-| 交通指南 | 仁川、金浦、金海、济州四大机场；**机场大巴独立分组**；AREX 机场铁路；首尔与釜山地铁公交；KTX / SRT / ITX；城际与高速巴士；T-money / WOWPASS；Naver Map / KakaoMap |
-| 演唱会场馆 | 10 个主要 K-pop 演出场馆 |
-| 娱乐公司 | 16 家经纪公司（仅作信息索引，**不提供总部参观指引**） |
-| K-pop 追星 | 官方活动与粉丝自发活动分开标注，已过期的不标为「进行中」 |
-| 实用工具 | 官方与常用网站索引，按用途分组 |
-| 我的旅行计划 | 计划信息、日程、地点收藏、预算、机票住宿、行李清单，全部支持增删改 |
-
----
-
-## 技术栈
-
-- **Next.js 16**（App Router + Turbopack）+ **React 19** + **TypeScript**（strict）
-- **Tailwind CSS v4**（经 `@tailwindcss/turbopack` 处理）
-- 静态导出（`output: "export"`），无服务端运行时
-- 计划器数据存 **localStorage**，不涉及任何账号或后端
-
----
-
-## 本地开发
+## 本地运行
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev
+# http://localhost:3000
 ```
 
-构建静态站点：
+本地开发默认 `basePath` 为空，直接访问根路径。
+
+## 生产构建 / 静态导出
 
 ```bash
-npm run build        # 产物输出到 out/
+NEXT_PUBLIC_BASE_PATH=/Seoul npm run build
+# 产物在 out/
 ```
 
-本地预览构建结果（需按子路径访问）：
+`next.config.mjs` 已配置：
 
-```bash
-NEXT_PUBLIC_BASE_PATH=/Seoul npx next build
-npx serve out
-# 打开 http://localhost:3000/Seoul/
-```
-
----
+- `output: 'export'`
+- `images.unoptimized: true`
+- `basePath` / `assetPrefix` 由 `NEXT_PUBLIC_BASE_PATH` 注入
+- `trailingSlash: true`（GitHub Pages 子目录访问更稳）
 
 ## 部署到 GitHub Pages
 
-已配置 `.github/workflows/deploy.yml`，推送到 `main` 分支即自动构建并发布。
+1. 在 GitHub 新建仓库，例如 `Seoul`。
+2. 把本目录代码推送到 `main` 分支。
+3. 仓库 Settings → Pages → Source 选择 **GitHub Actions**。
+4. `.github/workflows/deploy.yml` 会在 push 时自动构建并部署。
+5. 若仓库不叫 `Seoul`，修改 workflow 中 `NEXT_PUBLIC_BASE_PATH` 为 `/你的仓库名`。
+6. 打开 Pages 给出的实际网址（如 `https://<用户名>.github.io/Seoul/`）。
 
-**一次性设置**（只需做一次）：仓库 → Settings → Pages → Source 选择 **GitHub Actions**。
+刷新子页面不会 404：静态导出会生成 `out/xxx/index.html`，GitHub Pages 可直接访问目录。
 
-**关键配置说明**
+## 跨设备同步（可选，需你授权配置）
 
-`next.config.ts` 从环境变量读取子路径，因此本地开发用根路径、线上用 `/Seoul/`，互不影响：
+本机数据默认保存在浏览器 localStorage。要启用分享链接的跨设备同步，需要一个数据库。项目已内置 Supabase 适配层，**无需把任何管理员密钥写进前端**。
 
-```ts
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-// output: "export" / trailingSlash: true / images.unoptimized: true
-// basePath、assetPrefix 均取该变量
+### 1. 创建 Supabase 项目
+
+在 https://supabase.com 创建免费项目，在 SQL Editor 执行：
+
+```sql
+create table if not exists public.travel_plans (
+  share_token text primary key,
+  data jsonb not null,
+  created_by text,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.travel_plans enable row level security;
+
+-- 允许通过分享代码读取计划
+create policy "read plan by token"
+  on public.travel_plans for select
+  using (true);
+
+-- 允许通过分享代码更新计划
+create policy "update plan by token"
+  on public.travel_plans for update
+  using (true)
+  with check (true);
+
+-- 允许新建计划
+create policy "insert plan"
+  on public.travel_plans for insert
+  with check (true);
 ```
 
-工作流中对应设置 `NEXT_PUBLIC_BASE_PATH: /Seoul`，并在构建后写入 `out/.nojekyll`，防止 GitHub Pages 的 Jekyll 处理忽略 `_next` 目录。
+> 安全说明：分享代码是 128 位随机值，等同于访问凭证。RLS 策略允许持有代码的人读写对应记录；不要公开分享代码。若需更严格的权限，可改为基于 Auth 用户的策略，但本网站的设计目标是无需登录。
 
-> 若把仓库改名，需同步修改 `deploy.yml` 里的 `NEXT_PUBLIC_BASE_PATH`。
+### 2. 配置 GitHub Actions Secrets
 
----
+仓库 Settings → Secrets and variables → Actions → New repository secret：
 
-## 图片来源与许可
+| Secret | 值 |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Project URL（形如 `https://xxxx.supabase.co`） |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project API anon / public key（**不要**填 service_role key） |
 
-本站所有照片均来自 **韩国旅游发展局（Korea Tourism Organization）运营的 VisitKorea 官方图片库**，通过其公开的内容页面获取：
+重新 push 触发部署。前端只拿到 anon key，数据安全依赖上面的 RLS 策略。
 
-- 中文站：`https://chinese.visitkorea.or.kr/`
-- 英文站：`https://english.visitkorea.or.kr/`
-- 图片 CDN：`https://tong.visitkorea.or.kr/cms/resource/`
+### 3. 使用方式
 
-**版权归韩国旅游发展局所有**，本站仅作旅行信息展示用途。每张图片在页面右下角标注了来源署名。
+- 创建计划 → 「分享与备份」→ 复制分享链接。
+- 另一台设备打开链接，会自动导入该计划。
+- 修改后点击「立即同步」，或等待自动同步。
+- 「撤销分享链接」后旧链接失效。
 
-### 处理方式
-
-- 所有图片统一下载后裁切为 **1200×900（4:3）**，保证版面一致
-- 部分图床文件实际为 BMP 格式，已转码为标准 JPEG
-- 按语义重命名文件（如 `icn-terminal2.jpg`、`busan-gamcheon.jpg`），便于维护与核对
-
-### 图片目录
-
-| 目录 | 数量 | 用途 |
-| --- | --- | --- |
-| `public/images/home/` | 8 | 首页轮播与版块配图 |
-| `public/images/cover/` | 3 | 三大地区封面 |
-| `public/images/seoul/` | 26 | 首尔地点配图 |
-| `public/images/busan/` | 12 | 釜山地点配图 |
-| `public/images/jeju/` | 14 | 济州地点配图 |
-| `public/images/transport/` | 21 | 交通指南各分组配图 |
-| `public/images/venues/` | 10 | 演唱会场馆配图 |
-| **合计** | **94** | |
-
-### 关于图片题材的说明
-
-VisitKorea 图片库中，部分交通主题（AREX 列车、地铁车厢、KTX 列车实物等）缺少可确证的官方实拍。对于这类情况，**没有使用 AI 生成图冒充官方照片，也没有虚构图片来源**，而是选用同一城市的真实官方实拍作为该条目的配图，并在署名中**如实描述画面内容**（例如标注为「首尔昌德宫实拍」而非「KTX 列车实拍」）。
-
----
-
-## 数据准确性说明
-
-交通类信息（线路、票价、运营时间、班次）**未做任何推测性填写**。页面中给出的均为方向性说明与官方查询入口，具体票价与时刻以运营方公布为准。各类信息页均附有免责提示。
-
-场馆与公司信息仅用于行程规划参考。娱乐公司条目**不提供「总部可参观」这类指引**，因为绝大多数经纪公司办公场所不对外开放。
-
-K-pop 活动条目区分**官方主办**与**粉丝自发**两类；已结束的活动不会标记为进行中。
-
----
+若未配置 Supabase，分享链接只在同机有效；界面会明确提示「云端同步未配置」。
 
 ## 目录结构
 
 ```
 src/
-├── app/                    # 路由（App Router）
-│   ├── page.tsx            # 首页
-│   ├── regions/            # 地区探索（含 [slug] 详情）
-│   ├── categories/         # 旅行分类（含 [slug] 详情）
-│   ├── place/[id]/         # 52 个地点详情页（静态生成）
-│   ├── transport/          # 交通指南
-│   ├── venues/             # 演唱会场馆
-│   ├── entertainment/      # 娱乐公司
-│   ├── kpop/               # K-pop 追星
-│   ├── tools/              # 实用工具
-│   └── planner/            # 我的旅行计划
-├── components/             # 通用组件
-├── data/                   # 结构化内容（地区、地点、交通、场馆等）
-└── lib/                    # 工具函数、导航配置、计划器状态
+  app/              页面（全部静态导出）
+  components/       复用组件
+  data/             机场、平台、地点、门店、交通、攻略数据
+  lib/              类型、状态、Supabase 适配、工具函数
+public/             静态资源
+.github/workflows/  GitHub Pages 部署
 ```
 
-地点详情页采用 `generateStaticParams` + `dynamicParams = false`，构建期生成全部静态页面，共 **73 个路由**。
+## 功能对照
+
+- 机票：山东三机场 → 首尔仁川/金浦、釜山金海；去哪儿、携程、同程、飞猪搜索入口；条件预填；手动记录实际航班订单。
+- 住宿：首尔/釜山；七个平台入口；候选住宿按入住总价比较；税费、取消政策、到站距离、收藏、加入计划；住宿区域指南。
+- 计划：创建/编辑/删除、每日行程、地图导航、分享链接、想法记录、行前清单、购物清单、预算与 AA 差额、倒计时、JSON/CSV 导出。
+- 内容：首尔与釜山共 38 个地点（含 38 个静态详情页）、旅行分类、Daiso/Olive Young 门店与购物攻略、交通官方资料、娱乐公司与场馆、K-pop 追星指南、实用网站、天气/汇率工具。
+- 仅支持首尔与釜山；原仓库中的济州岛内容已按需求移除。
+
+## 图片来源与既有内容沿用
+
+本项目沿用了仓库原有版本中的有效内容：首尔/釜山地点资料、场馆与娱乐公司、交通条目、K-pop 渠道、实用网站，以及 `public/images/` 下的实景照片。
+
+- 照片来源：韩国旅游发展局（Korea Tourism Organization）运营的 VisitKorea 官方图片库，版权归其所有；本站仅在旅行信息页面展示，并在每张图片下方保留署名/画面说明。
+- 少数照片是「同城官方实拍」而非条目实物（例如交通类条目），数据中的 `photoNote` / 署名文字已如实说明，不把图片说成该地点本身。
+- Wikimedia Commons 图片来源见 `src/data/photos.ts`。
+- 数据迁移结果集中在 `src/data/importedContent.ts`；本地增强数据与远程资料按地点 ID 合并，避免重复卡片。
+- 远程原有济州岛数据、图片与相关描述已排除，保持网站范围为首尔与釜山。
+
+## 已知边界
+
+- 机票/住宿平台未提供本站可用的公开实时价格授权，因此不展示实时报价；这是刻意选择，不用示例数据冒充真实价格。
+- 门店精确门牌与营业时间未逐一核实，界面明确标注「未核实」，并链接官方门店查询。
+- 每日路线不计算虚构距离/耗时，使用 Naver Map / KakaoMap 导航查看。

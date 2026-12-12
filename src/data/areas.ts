@@ -1,0 +1,130 @@
+import type { AreaGuide } from '@/lib/types';
+
+export const AREA_GUIDES: AreaGuide[] = [
+  // ---------- SEOUL ----------
+  {
+    id: 'myeongdong', name: '明洞', nameKo: '명동', region: 'seoul',
+    transport: '地铁 4 号线明洞站，去首尔站与仁川机场大巴都方便',
+    shopping: '美妆、药妆、快时尚与街头小吃最集中',
+    surroundings: '南山缆车、首尔大教堂、乐天百货',
+    stayFeature: '酒店密度高，从经济型到中高端都有，步行逛街最省时间',
+    suitableFor: ['第一次到首尔', '购物优先', '短行程'],
+  },
+  {
+    id: 'hongdae', name: '弘大', nameKo: '홍대', region: 'seoul',
+    transport: '地铁 2 号线弘益大学站，机场铁路弘益大学站可直达',
+    shopping: '独立品牌、古着、美妆小店多，夜间消费选择丰富',
+    surroundings: '延南洞、弘大商圈、咖啡馆密集',
+    stayFeature: '中低价住宿与民宿多，适合年轻人与夜间活动',
+    suitableFor: ['年轻人', '夜生活', '预算有限'],
+  },
+  {
+    id: 'dongdaemun', name: '东大门', nameKo: '동대문', region: 'seoul',
+    transport: '1/4 号线东大门站与 2/4/5 号线东大门历史文化公园站',
+    shopping: '批发与零售购物集中，夜间商场营业时间较长',
+    surroundings: 'DDP、清溪川、广藏市场',
+    stayFeature: '商务型与中端酒店较多，适合购物与赶早市',
+    suitableFor: ['购物', '批发', '看建筑'],
+  },
+  {
+    id: 'seongsu', name: '圣水', nameKo: '성수', region: 'seoul',
+    transport: '地铁 2 号线圣水站、建国大学站',
+    shopping: '选物店、快闪店与独立咖啡馆集中',
+    surroundings: '首尔林、圣水大桥、汉江',
+    stayFeature: '精品酒店与改造型住宿渐多，数量少于明洞',
+    suitableFor: ['设计爱好者', '咖啡馆', '拍照'],
+  },
+  {
+    id: 'gangnam', name: '江南', nameKo: '강남', region: 'seoul',
+    transport: '地铁 2 号线江南站，多条公交与高速巴士接驳',
+    shopping: '百货、品牌旗舰店与美容诊所集中',
+    surroundings: 'COEX、奉恩寺、江南站商圈',
+    stayFeature: '中高端酒店为主，商务设施完善',
+    suitableFor: ['高端购物', '商务', '追星路线中转'],
+  },
+  {
+    id: 'jamsil', name: '蚕室', nameKo: '잠실', region: 'seoul',
+    transport: '地铁 2/8 号线蚕室站',
+    shopping: '乐天百货、乐天世界塔商场、室内乐园',
+    surroundings: '乐天世界、蚕室体育场、汉江公园',
+    stayFeature: '亲子与演唱会住宿需求高，旺季价格浮动明显',
+    suitableFor: ['亲子', '演唱会', '购物'],
+  },
+  {
+    id: 'jongno', name: '钟路', nameKo: '종로', region: 'seoul',
+    transport: '地铁 1/3 号线钟路3街站、3 号线安国站',
+    shopping: '传统市场、文具与韩屋小店多',
+    surroundings: '景福宫、北村韩屋村、益善洞、仁寺洞',
+    stayFeature: '韩屋民宿与中端酒店并存，适合文化路线',
+    suitableFor: ['文化历史', '韩屋体验', '慢旅行'],
+  },
+  {
+    id: 'euljiro', name: '乙支路', nameKo: '을지로', region: 'seoul',
+    transport: '地铁 2/3 号线乙支路入口站、1/4 号线钟路5街站',
+    shopping: '老派商业街、印刷街与新兴咖啡馆混合',
+    surroundings: '清溪川、广藏市场、明洞',
+    stayFeature: '中端酒店多，往明洞与东大门都方便',
+    suitableFor: ['美食', '老城区', '咖啡馆'],
+  },
+  {
+    id: 'sinchon', name: '新村', nameKo: '신촌', region: 'seoul',
+    transport: '地铁 2 号线新村站、机场铁路新村站',
+    shopping: '学生商圈，平价餐饮与小店多',
+    surroundings: '延世大学、梨花女子大学、延南洞',
+    stayFeature: '经济型住宿较多，适合预算旅行',
+    suitableFor: ['预算旅行', '学生氛围', '机场铁路'],
+  },
+  {
+    id: 'yeouido', name: '汝矣岛', nameKo: '여의도', region: 'seoul',
+    transport: '地铁 5 号线汝矣岛站、汝矣渡口站',
+    shopping: '现代百货、IFC 商场',
+    surroundings: '汉江公园、国会、63 大厦',
+    stayFeature: '商务酒店为主，周末价格可能更友好',
+    suitableFor: ['商务', '汉江休闲', '赏樱'],
+  },
+  // ---------- BUSAN ----------
+  {
+    id: 'seomyeon', name: '西面', nameKo: '서면', region: 'busan',
+    transport: '釜山地铁 1/2 号线西面站，转乘最方便',
+    shopping: '百货、药妆、地下街与餐饮集中',
+    surroundings: '釜山站、南浦洞均可地铁直达',
+    stayFeature: '住宿性价比高，交通枢纽型首选',
+    suitableFor: ['首次到釜山', '换乘', '预算旅行'],
+  },
+  {
+    id: 'nampodong', name: '南浦洞', nameKo: '남포동', region: 'busan',
+    transport: '釜山地铁 1 号线南浦站 / 札嘎其站',
+    shopping: '光复路购物街、BIFF 广场',
+    surroundings: '札嘎其市场、甘川文化村、釜山塔',
+    stayFeature: '中端与经济型酒店多，步行观光方便',
+    suitableFor: ['观光', '美食', '购物'],
+  },
+  {
+    id: 'haeundae', name: '海云台', nameKo: '해운대', region: 'busan',
+    transport: '釜山地铁 2 号线海云台站',
+    shopping: '海边商圈与免税店、便利店齐全',
+    surroundings: '海云台海滩、青沙浦、BEXCO',
+    stayFeature: '海景酒店集中，旺季价格高且需早订',
+    suitableFor: ['度假', '海景', '亲子'],
+  },
+  {
+    id: 'gwangalli', name: '广安里', nameKo: '광안리', region: 'busan',
+    transport: '釜山地铁 2 号线广安站',
+    shopping: '海边咖啡馆与小店多，商业规模小于西面',
+    surroundings: '广安大桥、金莲山',
+    stayFeature: '精品民宿与中端酒店较多，适合看夜景',
+    suitableFor: ['情侣', '夜景', '慢旅行'],
+  },
+  {
+    id: 'busan-station', name: '釜山站周边', nameKo: '부산역', region: 'busan',
+    transport: '釜山地铁 1 号线釜山站，KTX 终点',
+    shopping: '车站商圈与平价餐饮为主',
+    surroundings: '釜山港、草梁外国人商街',
+    stayFeature: '适合赶 KTX 或早班机的过渡住宿',
+    suitableFor: ['赶车', '过渡', '预算旅行'],
+  },
+];
+
+export function areasByRegion(region: 'seoul' | 'busan'): AreaGuide[] {
+  return AREA_GUIDES.filter((a) => a.region === region);
+}

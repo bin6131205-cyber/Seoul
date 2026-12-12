@@ -1,119 +1,63 @@
-import Link from "next/link";
-import Photo from "./Photo";
-import type { Place } from "@/data/types";
-import { getRegion } from "@/data/regions";
-import { getCategory } from "@/data/categories";
-import { placeHref } from "@/lib/site";
+'use client';
 
-interface PlaceCardProps {
-  place: Place;
-  /** 是否显示地区标签（跨地区列表时有用） */
-  showRegion?: boolean;
-  /** 紧凑模式：横向小卡 */
-  compact?: boolean;
-}
+import Link from 'next/link';
+import type { Place } from '@/lib/types';
+import ImageWithFallback from '@/components/ImageWithFallback';
+import FavoriteButton from '@/components/FavoriteButton';
+import { kakaoMapUrl, naverMapUrl } from '@/data/platforms';
+import { href } from '@/lib/utils';
 
-/** 通用地点卡片 */
-export default function PlaceCard({
-  place,
-  showRegion = true,
-  compact = false,
-}: PlaceCardProps) {
-  const region = getRegion(place.region);
-  const category = getCategory(place.category);
+const GLYPH: Record<string, string> = {
+  景点: '◎', 美食: '◍', 咖啡厅: '◌', 购物: '◇', 住宿: '⌂', 体验活动: '✧',
+};
 
-  if (compact) {
-    return (
-      <Link
-        href={placeHref(place.id)}
-        className="card card--hover"
-        style={{
-          display: "flex",
-          alignItems: "stretch",
-          gap: 0,
-        }}
-      >
-        <div style={{ width: "7.5rem", flex: "0 0 7.5rem" }}>
-          <Photo
-            src={place.image}
-            alt={place.name}
-            fallback={place.name}
-            frameClassName=""
-            className=""
-          />
-        </div>
-        <div
-          style={{
-            padding: "0.85rem 1rem",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            minWidth: 0,
-          }}
-        >
-          <p
-            className="t-small"
-            style={{ margin: 0, fontSize: "0.6875rem", color: "var(--accent)" }}
-          >
-            {category?.name}
-            {showRegion && region ? ` · ${region.name}` : ""}
-          </p>
-          <p
-            className="card__title"
-            style={{ margin: "0.3rem 0 0", fontSize: "0.9375rem" }}
-          >
-            {place.name}
-          </p>
-          <p
-            className="card__desc"
-            style={{
-              display: "-webkit-box",
-              WebkitLineClamp: 1,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-            }}
-          >
-            {place.summary}
-          </p>
-        </div>
-      </Link>
-    );
-  }
-
+export default function PlaceCard({ place }: { place: Place }) {
   return (
-    <Link href={placeHref(place.id)} className="card card--hover">
-      <div className="card__media">
-        <Photo src={place.image} alt={place.name} fallback={place.name} />
-      </div>
-      <div className="card__body">
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            flexWrap: "wrap",
-          }}
-        >
-          {category ? <span className="tag">{category.name}</span> : null}
-          {showRegion && region ? (
-            <span className="t-small" style={{ fontSize: "0.6875rem" }}>
-              {region.name}
-            </span>
-          ) : null}
+    <article className="card card-hover place-card">
+      <ImageWithFallback
+        src={place.image}
+        alt={place.name}
+        ratio="4-3"
+        glyph={GLYPH[place.category] || '✦'}
+        label={place.name}
+      />
+      {(place.photoCredit || place.photoNote) && (
+        <div className="tiny muted" style={{ padding: '6px 14px 0' }}>
+          图片：{[place.photoCredit, place.photoNote].filter(Boolean).join(' · ')}
         </div>
-        <h3 className="card__title">{place.name}</h3>
-        <p
-          className="card__desc"
-          style={{
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
-          }}
-        >
-          {place.summary}
-        </p>
+      )}
+      <div className="place-body">
+        <div className="row-between">
+          <span className="tag tag-accent">{place.category}</span>
+          <span className="tiny muted">{place.area}</span>
+        </div>
+        <h3>{place.name}{place.nameKo && <span className="tiny muted" style={{ marginLeft: 6 }}>{place.nameKo}</span>}</h3>
+        <p className="small muted" style={{ lineHeight: 1.6 }}>{place.description}</p>
+        <div className="small muted">
+          <div>📍 {place.address}</div>
+          <div>🚇 {place.nearestStation}</div>
+        </div>
+        <div className="place-actions">
+          <a className="btn btn-secondary btn-sm" href={naverMapUrl(place.naverQuery || place.name)} target="_blank" rel="noopener noreferrer">Naver 地图</a>
+          <a className="btn btn-secondary btn-sm" href={kakaoMapUrl(place.kakaoQuery || place.name)} target="_blank" rel="noopener noreferrer">Kakao 地图</a>
+          <FavoriteButton
+            item={{
+              id: place.id,
+              type: place.category,
+              name: place.name,
+              region: place.region === 'seoul' ? '首尔' : '釜山',
+              area: place.area,
+              image: place.image,
+            }}
+            compact
+          />
+          <Link className="btn btn-ghost btn-sm" href={href(`/place/${place.id}`)}>详情</Link>
+          <Link className="btn btn-ghost btn-sm" href={href(`/plans/?add=${place.id}`)}>加入计划</Link>
+        </div>
+        {place.website && (
+          <a className="tiny text-link" href={place.website} target="_blank" rel="noopener noreferrer">官方网站 ↗</a>
+        )}
       </div>
-    </Link>
+    </article>
   );
 }

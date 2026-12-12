@@ -1,277 +1,73 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import PageHeader from "@/components/PageHeader";
-import Photo from "@/components/Photo";
-import { venues } from "@/data/venues";
-import { naverMapUrl, kakaoMapUrl, googleMapUrl } from "@/lib/site";
+'use client';
 
-export const metadata: Metadata = {
-  title: "演唱会场馆",
-  description:
-    "首尔、仁川、釜山 10 个主要演唱会场馆：KSPO DOME、Gocheok Sky Dome、蚕室室内体育馆、奥林匹克会馆、YES24 LIVE HALL、INSPIRE ARENA、文鹤体育场、BEXCO、社稷室内体育馆、釜山亚运主体育场。",
-};
-
-const cityOrder = ["首尔", "仁川", "釜山"] as const;
+import { useState } from 'react';
+import PageHead from '@/components/PageHead';
+import FavoriteButton from '@/components/FavoriteButton';
+import ImageWithFallback from '@/components/ImageWithFallback';
+import Link from 'next/link';
+import { VENUES } from '@/data/venues';
+import { COMPANY_NOTICE } from '@/data/importedContent';
+import { href } from '@/lib/utils';
+import { naverMapUrl, kakaoMapUrl } from '@/data/platforms';
 
 export default function VenuesPage() {
-  const grouped = cityOrder.map((city) => ({
-    city,
-    items: venues.filter((v) => v.city === city),
-  }));
+  const [type, setType] = useState<'全部' | '演唱会场馆' | '娱乐公司'>('全部');
+  const [city, setCity] = useState<'全部' | 'seoul' | 'busan'>('全部');
+  const filtered = VENUES.filter((v) => (type === '全部' || v.type === type) && (city === '全部' || v.region === city));
 
   return (
     <>
-      <PageHeader
-        label="Concert Venues"
-        title="演唱会场馆"
-        description="看演出前先确认是哪一座场馆——首尔的几座场馆集中在奥林匹克公园与蚕室一带，走错门很常见。下面列出地址、最近车站与官方入口。"
+      <PageHead
+        eyebrow="K-pop · 追星指南"
+        title="演唱会场馆与娱乐公司"
+        lead="整理常见演唱会场馆与娱乐公司的公开信息。总部与场馆内部一般不对外开放，请勿影响办公与演出秩序。"
       />
-
-      {grouped.map((group, gi) =>
-        group.items.length === 0 ? null : (
-          <section
-            key={group.city}
-            className={gi % 2 === 1 ? "section section--soft" : "section"}
-          >
-            <div className="shell">
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  gap: "0.75rem",
-                  marginBottom: "1.75rem",
-                }}
-              >
-                <h2 className="t-h2" style={{ margin: 0 }}>
-                  {group.city}
-                </h2>
-                <span className="t-small" style={{ color: "var(--ink-4)" }}>
-                  {group.items.length} 座场馆
-                </span>
-              </div>
-
-              <div className="grid grid--2">
-                {group.items.map((venue) => (
-                  <article
-                    key={venue.id}
-                    className="card"
-                    style={{ display: "flex", flexDirection: "column" }}
-                  >
-                    <div className="card__media" style={{ aspectRatio: "16 / 9" }}>
-                      <Photo
-                        src={venue.image}
-                        alt={venue.name}
-                        fallback={venue.name}
-                        credit={venue.imageCredit}
-                      />
-                    </div>
-
-                    <div className="card__body" style={{ flex: 1 }}>
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "baseline",
-                          justifyContent: "space-between",
-                          gap: "0.75rem",
-                        }}
-                      >
-                        <h3 className="card__title" style={{ margin: 0 }}>
-                          {venue.name}
-                        </h3>
-                        {venue.capacity ? (
-                          <span
-                            className="t-small"
-                            style={{ fontSize: "0.72rem", flexShrink: 0 }}
-                          >
-                            {venue.capacity}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      {venue.nameKo ? (
-                        <p
-                          className="t-small"
-                          style={{ margin: "0.35rem 0 0", color: "var(--ink-4)" }}
-                        >
-                          {venue.nameKo}
-                        </p>
-                      ) : null}
-
-                      <dl
-                        style={{
-                          margin: "1rem 0 0",
-                          display: "grid",
-                          gap: "0.6rem",
-                          fontSize: "0.8125rem",
-                        }}
-                      >
-                        <div>
-                          <dt
-                            className="t-small"
-                            style={{ color: "var(--ink-4)", fontSize: "0.7rem" }}
-                          >
-                            地址
-                          </dt>
-                          <dd style={{ margin: "0.15rem 0 0", color: "var(--ink-2)" }}>
-                            {venue.address}
-                            {venue.addressKo ? (
-                              <span
-                                style={{
-                                  display: "block",
-                                  color: "var(--ink-4)",
-                                  marginTop: "0.15rem",
-                                }}
-                              >
-                                {venue.addressKo}
-                              </span>
-                            ) : null}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt
-                            className="t-small"
-                            style={{ color: "var(--ink-4)", fontSize: "0.7rem" }}
-                          >
-                            最近车站
-                          </dt>
-                          <dd style={{ margin: "0.15rem 0 0", color: "var(--ink-2)" }}>
-                            {venue.nearestStation}
-                          </dd>
-                        </div>
-                      </dl>
-
-                      <p
-                        className="card__desc"
-                        style={{ marginTop: "1rem", color: "var(--ink-2)" }}
-                      >
-                        {venue.transportNotes}
-                      </p>
-
-                      <ul
-                        style={{
-                          margin: "0.9rem 0 0",
-                          padding: 0,
-                          listStyle: "none",
-                          display: "grid",
-                          gap: "0.4rem",
-                        }}
-                      >
-                        {venue.notes.map((note) => (
-                          <li
-                            key={note}
-                            className="t-small"
-                            style={{
-                              display: "flex",
-                              gap: "0.5rem",
-                              color: "var(--ink-2)",
-                              lineHeight: 1.55,
-                            }}
-                          >
-                            <span style={{ color: "var(--accent)", flexShrink: 0 }}>·</span>
-                            <span>{note}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div
-                        style={{
-                          display: "flex",
-                          flexWrap: "wrap",
-                          gap: "0.5rem",
-                          marginTop: "1.1rem",
-                          paddingTop: "0.9rem",
-                          borderTop: "1px solid var(--line)",
-                        }}
-                      >
-                        <a
-                          href={venue.officialUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn--primary btn--sm"
-                        >
-                          官网 ↗
-                        </a>
-                        <a
-                          href={naverMapUrl(venue.mapQuery)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn--ghost btn--sm"
-                        >
-                          Naver 地图
-                        </a>
-                        <a
-                          href={kakaoMapUrl(venue.mapQuery)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn--ghost btn--sm"
-                        >
-                          Kakao 地图
-                        </a>
-                        <a
-                          href={googleMapUrl(venue.mapQuery)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn--ghost btn--sm"
-                        >
-                          Google 地图
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
+      <section className="section">
+        <div className="container">
+          <div className="row-between mb-lg">
+            <div className="chip-row">
+              <button className={`chip ${type === '全部' ? 'active' : ''}`} onClick={() => setType('全部')}>全部</button>
+              <button className={`chip ${type === '演唱会场馆' ? 'active' : ''}`} onClick={() => setType('演唱会场馆')}>演唱会场馆</button>
+              <button className={`chip ${type === '娱乐公司' ? 'active' : ''}`} onClick={() => setType('娱乐公司')}>娱乐公司</button>
             </div>
-          </section>
-        )
-      )}
-
-      <section className="section section--soft">
-        <div className="shell">
-          <div className="panel">
-            <h2 className="t-h3" style={{ marginTop: 0 }}>
-              购票前确认清单
-            </h2>
-            <ul
-              style={{
-                margin: "1rem 0 0",
-                padding: 0,
-                listStyle: "none",
-                display: "grid",
-                gap: "0.7rem",
-              }}
-            >
-              <li className="t-body" style={{ color: "var(--ink-2)" }}>
-                <strong style={{ color: "var(--ink)" }}>看票面场馆全名</strong>
-                ：KSPO DOME、Olympic Hall、Gocheok Sky Dome 是三座不同的建筑，官方名称非常接近。
-              </li>
-              <li className="t-body" style={{ color: "var(--ink-2)" }}>
-                <strong style={{ color: "var(--ink)" }}>确认展厅编号</strong>
-                ：BEXCO 的不同活动使用不同展厅，票面会标明。
-              </li>
-              <li className="t-body" style={{ color: "var(--ink-2)" }}>
-                <strong style={{ color: "var(--ink)" }}>查主办方公告</strong>
-                ：入场规则、携带物品限制、演出日期变更都以主办方公告为准。
-              </li>
-              <li className="t-body" style={{ color: "var(--ink-2)" }}>
-                <strong style={{ color: "var(--ink)" }}>散场交通要留余量</strong>
-                ：大型演出后地铁会限流，步行至相邻车站分流往往更快。
-              </li>
-            </ul>
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "0.5rem",
-                marginTop: "1.25rem",
-              }}
-            >
-              <Link href="/kpop" className="btn btn--accent btn--sm">
-                看 K-pop 活动与追星渠道
-              </Link>
-              <Link href="/transport" className="btn btn--ghost btn--sm">
-                查场馆交通方式
-              </Link>
+            <div className="chip-row">
+              <button className={`chip ${city === '全部' ? 'active' : ''}`} onClick={() => setCity('全部')}>全部城市</button>
+              <button className={`chip ${city === 'seoul' ? 'active' : ''}`} onClick={() => setCity('seoul')}>首尔</button>
+              <button className={`chip ${city === 'busan' ? 'active' : ''}`} onClick={() => setCity('busan')}>釜山</button>
             </div>
+          </div>
+
+          {filtered.length === 0 ? <div className="empty"><h3>没有匹配的地点</h3></div> : (
+            <div className="grid grid-3">
+              {filtered.map((v) => (
+                <div key={v.id} className="card">
+                  <ImageWithFallback src={v.image} alt={v.name} ratio="16-9" label={v.name} glyph="✧" />
+                  {v.photoCredit && <div className="tiny muted" style={{ padding: '6px 0 0' }}>图片：{v.photoCredit}</div>}
+                  <div className="row-between mt-sm">
+                    <span className={`tag ${v.type === '演唱会场馆' ? 'tag-accent' : 'tag-info'}`}>{v.type}</span>
+                    <span className="tiny muted">{v.region === 'seoul' ? '首尔' : '釜山'} · {v.area}</span>
+                  </div>
+                  <h3 className="h3 mt-sm">{v.name}</h3>
+                  <div className="tiny muted">{v.nameKo}</div>
+                  <p className="small muted mt-sm">{v.intro}</p>
+                  <div className="small muted mt-sm">📍 {v.address}</div>
+                  <div className="small muted">🚇 {v.station || '请以地图导航为准'}</div>
+                  {v.capacity && <div className="small muted">👥 {v.capacity}</div>}
+                  <div className="notice notice-warn mt-sm"><span>ⓘ</span><span>{v.note}</span></div>
+                  <div className="card-footer row">
+                    <a className="btn btn-secondary btn-sm" href={naverMapUrl(v.mapQuery || v.nameKo || v.name)} target="_blank" rel="noopener noreferrer">Naver 地图</a>
+                    <a className="btn btn-secondary btn-sm" href={kakaoMapUrl(v.mapQuery || v.nameKo || v.name)} target="_blank" rel="noopener noreferrer">Kakao 地图</a>
+                    <a className="btn btn-ghost btn-sm" href={v.website} target="_blank" rel="noopener noreferrer">官网 ↗</a>
+                    <FavoriteButton compact item={{ id: v.id, type: v.type, name: v.name, region: v.region === 'seoul' ? '首尔' : '釜山', area: v.area }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="notice notice-warn mt-lg"><span>ⓘ</span><span>{COMPANY_NOTICE}</span></div>
+          <div className="row mt-lg">
+            <Link className="btn btn-primary" href={href('/kpop')}>查看 K-pop 追星指南 →</Link>
           </div>
         </div>
       </section>
